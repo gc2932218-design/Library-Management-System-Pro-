@@ -1,13 +1,19 @@
-# Library Management System Pro
-A Java GUI-based Library Management System built for the hackathon.
+# Online Library Management System
 
-## Features
-* Add, View, Update, and Delete Books (CRUD operations).
-* Custom UI with Java Swing.
-* Database integration using SQLite and JDBC.
-* Live total book counter and Issue Date tracking.
+A modular Java Swing and SQLite desktop application for managing library books, featuring background database operations (`SwingWorker`) and strict input validation.
 
-## Tech Stack
-* Java (Core, Swing, JDBC)
-* SQLite Database
-*
+## Project Structure
+- `src/model/Book.java` - Book entity model
+- `src/db/DatabaseHelper.java` - SQLite JDBC connection & CRUD queries
+- `src/service/ILibraryService.java` - Service interface (Abstraction)
+- `src/service/LibraryService.java` - Thread-safe business logic & validation
+- `src/ui/LibraryApp.java` - Responsive Swing GUI using `SwingWorker`
+
+## Requirements
+- Java JDK 11 or higher
+- SQLite JDBC Driver (`sqlite-jdbc-3.53.4.0.jar`)
+
+## How to Run
+1. Compile:
+   ```bash
+   javac -cp ".;sqlite-jdbc-3.53.4.0.jar" src/model/*.java src/db/*.java src/service/*.java src/ui/*.java -d bin
